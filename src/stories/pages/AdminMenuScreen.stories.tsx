@@ -24,8 +24,8 @@ vi.mock("@react-navigation/native", () => ({
 
 const meta = {
     title: "Pages/AdminMenuScreen",
+    parameters: { layout: "fullscreen" },
     component: AdminMenuScreen,
-    tags: ["autodocs"],
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
@@ -40,6 +40,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {
     render: renderAt("mobile", AdminMenuScreen),
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const MobileLandscape: Story = {
+    render: renderAt("mobileLandscape", AdminMenuScreen),
+    globals: { viewport: { value: "mobileLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -47,6 +56,15 @@ export const Mobile: Story = {
 
 export const Tablet: Story = {
     render: renderAt("tablet", AdminMenuScreen),
+    globals: { viewport: { value: "tablet", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const TabletLandscape: Story = {
+    render: renderAt("tabletLandscape", AdminMenuScreen),
+    globals: { viewport: { value: "tabletLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -54,6 +72,7 @@ export const Tablet: Story = {
 
 export const Desktop: Story = {
     render: renderAt("desktop", AdminMenuScreen),
+    globals: { viewport: { value: "desktop", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },

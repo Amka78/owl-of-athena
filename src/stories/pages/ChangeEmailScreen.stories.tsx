@@ -29,8 +29,8 @@ vi.mock("@react-navigation/native", () => ({
 
 const meta = {
     title: "Pages/ChangeEmailScreen",
+    parameters: { layout: "fullscreen" },
     component: ChangeEmailScreen,
-    tags: ["autodocs"],
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
@@ -45,6 +45,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {
     render: renderAt("mobile", ChangeEmailScreen),
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const MobileLandscape: Story = {
+    render: renderAt("mobileLandscape", ChangeEmailScreen),
+    globals: { viewport: { value: "mobileLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -52,6 +61,15 @@ export const Mobile: Story = {
 
 export const Tablet: Story = {
     render: renderAt("tablet", ChangeEmailScreen),
+    globals: { viewport: { value: "tablet", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const TabletLandscape: Story = {
+    render: renderAt("tabletLandscape", ChangeEmailScreen),
+    globals: { viewport: { value: "tabletLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -59,6 +77,7 @@ export const Tablet: Story = {
 
 export const Desktop: Story = {
     render: renderAt("desktop", ChangeEmailScreen),
+    globals: { viewport: { value: "desktop", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },

@@ -44,8 +44,8 @@ vi.mock("@react-navigation/native", () => ({
 
 const meta = {
     title: "Pages/WakingScreen",
+    parameters: { layout: "fullscreen" },
     component: WakingScreen,
-    tags: ["autodocs"],
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
@@ -60,6 +60,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {
     render: renderAt("mobile", WakingScreen),
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const MobileLandscape: Story = {
+    render: renderAt("mobileLandscape", WakingScreen),
+    globals: { viewport: { value: "mobileLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -67,6 +76,15 @@ export const Mobile: Story = {
 
 export const Tablet: Story = {
     render: renderAt("tablet", WakingScreen),
+    globals: { viewport: { value: "tablet", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const TabletLandscape: Story = {
+    render: renderAt("tabletLandscape", WakingScreen),
+    globals: { viewport: { value: "tabletLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -74,6 +92,7 @@ export const Tablet: Story = {
 
 export const Desktop: Story = {
     render: renderAt("desktop", WakingScreen),
+    globals: { viewport: { value: "desktop", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },

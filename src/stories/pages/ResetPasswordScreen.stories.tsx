@@ -7,6 +7,12 @@ import { ResetPasswordScreen } from "../../components/pages/ResetPasswordScreen"
 import { Theme } from "../../constants";
 import { renderAt } from "../support/deviceSize";
 
+// ResetPasswordScreen は useConvertibleHeader をバレルではなく直接モジュールから import する。
+vi.mock("../../hooks/useConvertibleHeader", async () => {
+    const { mockUseConvertibleHeader } = await import("../support/deviceSize");
+    return { useConvertibleHeader: mockUseConvertibleHeader };
+});
+
 vi.mock("../../hooks", async () => {
     const { hooksMock } = await import("../support/deviceSize");
     return hooksMock({
@@ -35,8 +41,8 @@ vi.mock("@react-navigation/native", () => ({
 
 const meta = {
     title: "Pages/ResetPasswordScreen",
+    parameters: { layout: "fullscreen" },
     component: ResetPasswordScreen,
-    tags: ["autodocs"],
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
@@ -51,6 +57,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {
     render: renderAt("mobile", ResetPasswordScreen),
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const MobileLandscape: Story = {
+    render: renderAt("mobileLandscape", ResetPasswordScreen),
+    globals: { viewport: { value: "mobileLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -58,6 +73,15 @@ export const Mobile: Story = {
 
 export const Tablet: Story = {
     render: renderAt("tablet", ResetPasswordScreen),
+    globals: { viewport: { value: "tablet", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const TabletLandscape: Story = {
+    render: renderAt("tabletLandscape", ResetPasswordScreen),
+    globals: { viewport: { value: "tabletLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -65,6 +89,7 @@ export const Tablet: Story = {
 
 export const Desktop: Story = {
     render: renderAt("desktop", ResetPasswordScreen),
+    globals: { viewport: { value: "desktop", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },

@@ -34,6 +34,11 @@ export const requireNativeViewManager = (_viewName: string) => undefined;
 export const isRunningInExpoGo = () => false;
 export const registerRootComponent = (component: any) => component;
 
+// expo-font の web 実装（ExpoFontUtils.web.js 等）が import する。
+// web では登録済みモジュールをそのまま返すだけで十分。
+export const registerWebModule = <T extends object>(module: T): T => module;
+export const registerWebComponent = (view: any) => view;
+
 export const Platform = {
     OS: "web",
     Version: 0,

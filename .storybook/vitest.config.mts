@@ -216,15 +216,18 @@ export default defineConfig({
                 find: "react-native-svg",
                 replacement: "react-native-svg/lib/module/ReactNativeSVG.web.js",
             },
-            // @expo/vector-icons ships JSX in .js files that Vite 8 cannot parse;
-            // render icon names via a text stub instead (glyphs need expo-font).
-            // Subpath import (used by react-native-paper) must precede the bare one.
+            // @expo/vector-icons ships JSX in .js files that Vite 8 cannot parse。スタブは
+            // パッケージ深部（glyphmaps / Fonts）を直接 import して実グリフを描画するが、
+            // 文字列 alias はプレフィックス一致で @expo/vector-icons/build/... も巻き込んで
+            // スタブ自身のパスへ書き換えてしまう（Failed to resolve import になる）。
+            // @react-navigation/native と同じ完全一致 regex にする。サブパス import
+            // （react-native-paper が使用）を先に並べる。
             {
-                find: "@expo/vector-icons/MaterialCommunityIcons",
+                find: /^@expo\/vector-icons\/MaterialCommunityIcons$/,
                 replacement: path.resolve(import.meta.dirname, "./stubs/vector-icons.tsx"),
             },
             {
-                find: "@expo/vector-icons",
+                find: /^@expo\/vector-icons$/,
                 replacement: path.resolve(import.meta.dirname, "./stubs/vector-icons.tsx"),
             },
         ],
@@ -246,6 +249,10 @@ export default defineConfig({
     },
     test: {
         name: "storybook",
+        // 実ブラウザ（chromium）描画はストーリーによって 20 秒超かかる
+        // （DatePicker / HomeScreen 等）。デフォルトの 5 秒だと誤って
+        // TestTimeoutError になるため、60 秒に引き上げる。
+        testTimeout: 60_000,
         browser: {
             enabled: true,
             // Vitest 5 では provider は文字列ではなく、@vitest/browser-playwright の

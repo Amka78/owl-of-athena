@@ -11,6 +11,12 @@ vi.mock("../../hooks/useCheckLogging", () => ({
     useCheckLogging: vi.fn(),
 }));
 
+// AboutScreen は useConvertibleHeader をバレルではなく直接モジュールから import する。
+vi.mock("../../hooks/useConvertibleHeader", async () => {
+    const { mockUseConvertibleHeader } = await import("../support/deviceSize");
+    return { useConvertibleHeader: mockUseConvertibleHeader };
+});
+
 // AboutScreen は useWindowDimensions を直接モジュールから import する。
 vi.mock("../../hooks/useWindowDimensions", async () => {
     const { getDimens } = await import("../support/deviceSize");
@@ -24,8 +30,8 @@ vi.mock("../../hooks", async () => {
 
 const meta = {
     title: "Pages/AboutScreen",
+    parameters: { layout: "fullscreen" },
     component: AboutScreen,
-    tags: ["autodocs"],
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
@@ -40,6 +46,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Mobile: Story = {
     render: renderAt("mobile", AboutScreen),
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const MobileLandscape: Story = {
+    render: renderAt("mobileLandscape", AboutScreen),
+    globals: { viewport: { value: "mobileLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -47,6 +62,15 @@ export const Mobile: Story = {
 
 export const Tablet: Story = {
     render: renderAt("tablet", AboutScreen),
+    globals: { viewport: { value: "tablet", isRotated: false } },
+    play: async ({ canvasElement }) => {
+        expect(canvasElement).toBeTruthy();
+    },
+};
+
+export const TabletLandscape: Story = {
+    render: renderAt("tabletLandscape", AboutScreen),
+    globals: { viewport: { value: "tabletLandscape", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
@@ -54,6 +78,7 @@ export const Tablet: Story = {
 
 export const Desktop: Story = {
     render: renderAt("desktop", AboutScreen),
+    globals: { viewport: { value: "desktop", isRotated: false } },
     play: async ({ canvasElement }) => {
         expect(canvasElement).toBeTruthy();
     },
