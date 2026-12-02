@@ -53,16 +53,25 @@ export const useMain = (): {
     const sessionDetailList = useSessionDetailListSelector();
     const userInfo = useUserSelector();
     const unsyncedCount = useSessionTransferStore((state) => state.unsyncedCount);
-    const [connect, setConnect] = useState<ConnectionStates>(ConnectionStates.DISCONNECTED);
+    const [connect, setConnect] = useState<ConnectionStates>(() =>
+        // マウント時点で SDK が接続済みなら初期表示から接続状態にする。
+        // 初期値を DISCONNECTED 固定にすると、接続済みのまま Main が再マウントされた
+        // （例: 就寝セッション後に戻る・アプリ再表示）ときに「切断」表示のままになる。
+        AuroraManagerInstance.isConnected()
+            ? ConnectionStates.CONNECTED
+            : ConnectionStates.DISCONNECTED,
+    );
     const [batteryLevel, setBatteryLevel] = useState<number>(0);
     const [error, setError] = useState<string>("");
     const firmwareVersion = useRef<string>("");
     const osInfoRef = useRef<AuroraOSInfo | undefined>(undefined);
     const userId = userInfo?.id;
     const { navigate } = useNavigation<any>();
+    const connectRef = useRef(connect);
+    connectRef.current = connect;
     const onConnectionChangeEventHandler = useRef((connectionState: ConnectionStates): void => {
         console.debug("Called onConnectionChangeHandler");
-        onConnectionChange(connectionState, connect, (state: ConnectionStates) => {
+        onConnectionChange(connectionState, connectRef.current, (state: ConnectionStates) => {
             setConnect(state);
             if (state !== ConnectionStates.CONNECTED) {
                 useSessionTransferStore.getState().clearUnsyncedCount();
@@ -72,6 +81,41 @@ export const useMain = (): {
     const onBatteryLevelChangeEventHandler = useRef((batteryLevel: number): void => {
         setBatteryLevel(batteryLevel);
     });
+
+    useEffect(() => {
+        // マウント時点で既に接続済み（就寝セッション後の復帰・アプリ再表示など）なら
+        // イベントが届く前から実接続を表示へ反映する。購読はマウント中ずっと行い、
+        // 接続・切断（夜間の自動再接続含む）のたびに表示を追従させる。
+        if (AuroraManagerInstance.isConnected()) {
+            setConnect(ConnectionStates.CONNECTED);
+            const osInfo = AuroraManagerInstance.getOSInfo();
+            if (osInfo) {
+                firmwareVersion.current = osInfo.version.toString();
+                osInfoRef.current = osInfo;
+            }
+            setBatteryLevel(AuroraManagerInstance.getBatteryLevel());
+        }
+
+        AuroraManagerInstance.on(
+            AuroraManagerEventList.onConnectionChange,
+            onConnectionChangeEventHandler.current,
+        );
+        AuroraManagerInstance.on(
+            AuroraManagerEventList.onBatteryChange,
+            onBatteryLevelChangeEventHandler.current,
+        );
+
+        return () => {
+            AuroraManagerInstance.off(
+                AuroraManagerEventList.onConnectionChange,
+                onConnectionChangeEventHandler.current,
+            );
+            AuroraManagerInstance.off(
+                AuroraManagerEventList.onBatteryChange,
+                onBatteryLevelChangeEventHandler.current,
+            );
+        };
+    }, []);
 
     useEffect(() => {
         let unmounted = false;
@@ -230,24 +274,8 @@ export const useMain = (): {
                     firmwareVersion.current = osInfo.version.toString();
                     osInfoRef.current = osInfo;
                     setBatteryLevel(osInfo.batteryLevel);
-                    AuroraManagerInstance.on(
-                        AuroraManagerEventList.onConnectionChange,
-                        onConnectionChangeEventHandler.current,
-                    );
-                    AuroraManagerInstance.on(
-                        AuroraManagerEventList.onBatteryChange,
-                        onBatteryLevelChangeEventHandler.current,
-                    );
                 },
                 () => {
-                    AuroraManagerInstance.off(
-                        AuroraManagerEventList.onConnectionChange,
-                        onConnectionChangeEventHandler.current,
-                    );
-                    AuroraManagerInstance.off(
-                        AuroraManagerEventList.onBatteryChange,
-                        onBatteryLevelChangeEventHandler.current,
-                    );
                     setConnect(ConnectionStates.DISCONNECTED);
                 },
                 () => {

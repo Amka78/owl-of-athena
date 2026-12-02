@@ -854,6 +854,12 @@ export class AuroraManager extends EventEmitter {
     };
 
     private onBluetoothConnectionChange = (connectionState: ConnectionStates): void => {
+        // SDK（夜間の自動切断・自動再接続含む）の実状態と connected フラグを同期する。
+        // connect() の成否だけに依存すると、切断・再接続を経た後に manager.isConnected()
+        // （UI 各所の接続表示）と実リンクがずれて「接続されているのに切断表示」になる。
+        this.connected =
+            connectionState === ConnectionStates.IDLE || connectionState === ConnectionStates.BUSY;
+
         this.emit(AuroraManagerEventList.onConnectionChange, connectionState);
         void this.handleAlarmConnectionChange(connectionState);
     };

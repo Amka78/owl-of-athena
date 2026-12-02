@@ -28,6 +28,13 @@ import { type AuroraBluetoothTransport, createAuroraBluetooth } from "./virtual"
 
 //#endregion
 
+/**
+ * 接続確認・接続確立時の os-info に全く応答がない場合に諦める時間。
+ * 応答なしのまま待ち続けると接続状態イベントが UI へ伝播せず、
+ * 「切断表示なのに実は接続済み（Already connected エラー）」というずれが残るため。
+ */
+const BLUETOOTH_COMMAND_TIMEOUT_MS = 30_000;
+
 type PlayLedEffect = typeof AuroraCmdPlayLedEffect;
 type GetSessions = typeof AuroraCmdGetSessions;
 type SyncTime = typeof AuroraCmdSyncTime;
@@ -106,8 +113,12 @@ class Aurora extends EventEmitter {
     }
 
     public async connectBluetooth(timeoutMs = 20000): Promise<AuroraOSInfo | never> {
+        // 既に接続済みならエラーにせず「接続済み」として扱う（再接続タップの冪等化）。
+        // UI 表示と実リンクがずれたまま（例: 夜間の切断・自動再接続後）接続タップされても
+        // "Already connected" エラーにならず、os-info が返れば接続成功として解決する。
         if (this.bluetooth.isConnected()) {
-            return Promise.reject("Already connected over bluetooth.");
+            const osInfo = await this.verifyConnectedState();
+            if (osInfo) return osInfo;
         }
 
         if (this.bluetooth.isConnecting()) {
@@ -124,6 +135,30 @@ class Aurora extends EventEmitter {
 
             this.bluetooth.connect(timeoutMs).catch(reject);
         });
+    }
+
+    /**
+     * 接続済み（IDLE/BUSY）状態で os-info を実行してリンクの実在を確認する。
+     * os-info が応答しない（半死リンク）ときは一度切断して undefined を返し、
+     * 呼び出し側に通常の再接続（再スキャン）を行わせる。
+     */
+    private async verifyConnectedState(): Promise<AuroraOSInfo | undefined> {
+        try {
+            const cmdWithResponse: any = await this.withTimeout(
+                this.getOsInfo(AuroraConstants.ConnectorTypes.BLUETOOTH),
+                BLUETOOTH_COMMAND_TIMEOUT_MS,
+                "os-info",
+            );
+            console.debug("Already connected; verified with os-info.");
+            return new AuroraOSInfo(cmdWithResponse.response);
+        } catch (error) {
+            console.debug(
+                "os-info failed while connected; dropping the link and reconnecting.",
+                error,
+            );
+            await this.disconnectBluetooth();
+            return undefined;
+        }
     }
 
     public async disconnectBluetooth(): Promise<unknown | never> {
@@ -338,6 +373,26 @@ class Aurora extends EventEmitter {
         return AuroraCmdPlayBuzzSong;
     }
 
+    /** BLE コマンドが応答せず永久にハングしないよう、タイムアウトで reject する。 */
+    private withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+        return new Promise<T>((resolve, reject) => {
+            const timer = setTimeout(
+                () => reject(new Error(`Timeout: ${label} did not complete within ${ms}ms`)),
+                ms,
+            );
+            promise.then(
+                (v) => {
+                    clearTimeout(timer);
+                    resolve(v);
+                },
+                (e) => {
+                    clearTimeout(timer);
+                    reject(e);
+                },
+            );
+        });
+    }
+
     private async getOsInfo(connectorType: AuroraConstants.ConnectorTypes): Promise<unknown> {
         return await this.queueCmd("os-info 1", connectorType)
             .catch((cmdWithResponse) => {
@@ -465,11 +520,21 @@ class Aurora extends EventEmitter {
                 AuroraConstants.ConnectionStatesToNames[connectionState]
             } when ${new Date(Date.now()).toLocaleString()}`,
         );
+
+        // 状態通知は os-info の完了を待たずに先に流す。従来は IDLE 時に await getOsInfo()
+        // が応答待ち（タイムアウトなし）で懸かり続けるとここへ到達せず、UI が「切断」のまま
+        // SDK 内部は IDLE（Already connected エラー）というずれが起きていた。
+        this.emit(AuroraEventList.bluetoothConnectionChange, connectionState);
+
         if (
             connectionState === AuroraConstants.ConnectionStates.IDLE &&
             previousConnectionState === AuroraConstants.ConnectionStates.CONNECTING
         ) {
-            await this.getOsInfo(AuroraConstants.ConnectorTypes.BLUETOOTH)
+            await this.withTimeout(
+                this.getOsInfo(AuroraConstants.ConnectorTypes.BLUETOOTH),
+                BLUETOOTH_COMMAND_TIMEOUT_MS,
+                "os-info",
+            )
                 .then((cmd: any): void => {
                     console.debug("Start bluetoothConnectionChange:", cmd);
                     this.emit(
@@ -495,7 +560,6 @@ class Aurora extends EventEmitter {
             // 自動再接続は AuroraBluetooth（iOS 版 maintainConnection 相当）が自前のバックオフで行うため、
             // ここから connect(0) を呼ぶとスキャンが二重になり、状態遷移も壊れる。呼び出さない。
         }
-        this.emit(AuroraEventList.bluetoothConnectionChange, connectionState);
     };
 
     private onCmdInputRequested = (): void => {
