@@ -98,5 +98,8 @@ storybook-static/
 # Expo のローカル状態（端末履歴・dev server 設定）
 .expo/
 
+# Windows デバッグ用 shim の保存パス（マシン固有）
+.wsl2win.json
+
 # Qwen Code の作業ディレクトリ
 .qwen/

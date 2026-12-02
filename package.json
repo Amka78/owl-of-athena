@@ -38,6 +38,9 @@
     "build:desktop": "bun run build:web && bunx electrobun build",
     "build:desktop:release": "bun run build:web && bunx electrobun build --env=stable",
     "desktop:dev": "concurrently \"expo start --web\" \"bun -e \\\"Bun.sleepSync(5000)\\\" && bunx electrobun dev\"",
+    "desktop:wsl2win": "bash scripts/wsl2win.sh dev",
+    "desktop:wsl2win:setup": "bash scripts/wsl2win.sh setup",
+    "desktop:wsl2win:sync": "bash scripts/wsl2win.sh sync",
     "format": "biome format --write src/",
     "check": "biome check src/",
     "check:fix": "biome check --write src/"

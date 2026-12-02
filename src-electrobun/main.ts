@@ -2,8 +2,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { ApplicationMenu, BrowserWindow } from "electrobun/bun";
 
-// Expo の Web 出力。electrobun.config.ts の build.copy で
-// Resources/dist にコピーされる。
+// 開発時は OWL_DEV_URL（例: WSL 側の expo dev サーバー http://localhost:8081）を
+// 読み、未設定なら Expo の Web 出力（electrobun.config.ts の build.copy で
+// Resources/dist にコピーされる）を読む。
+const devUrl = process.env.OWL_DEV_URL;
 const distPath = path.resolve(import.meta.dir, "..", "dist", "index.html");
 
 const mainWindow = new BrowserWindow({
@@ -14,7 +16,7 @@ const mainWindow = new BrowserWindow({
         width: 1280,
         height: 800,
     },
-    url: pathToFileURL(distPath).href,
+    url: devUrl ?? pathToFileURL(distPath).href,
 });
 
 // 参照実装（iwinks-desktop-app）と同じく、デバイス保守を
