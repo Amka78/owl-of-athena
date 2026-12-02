@@ -81,28 +81,38 @@ bun run build:desktop:release
 
 `dist-desktop/` と `dist-desktop-artifacts/` は `.gitignore` 済み。
 
-## Windows 版をローカルでデバッグする（WSL ソース → Windows 起動）
+## Windows 版をローカルでデバッグする（dev サーバー分離）
 
-ElectroBun のランタイムは OS 固有のため、Windows 版の `desktop:dev` は Windows 側の bun で実行する必要がある。
-WSL2 を正本にしたまま Windows 側へミラーを同期して起動するスクリプトを使う。
+ElectroBun のランタイムは OS 固有のため、Windows 版のウィンドウは Windows 側の bun で動かす必要がある。
+一方、画面（React Native Web）は **WSL 側の expo dev サーバー**を Windows の Electrobun が `http://localhost:<port>` で読む。
+WSL2 の localhost 転送（Windows → WSL）が有効なら、アプリ本体のソースを Windows へ同期する必要は無い。
+
+Windows 側に置くのは **Electrobun ラッパーだけの最小 shim**（`src-electrobun/main.ts` / `electrobun.config.ts` / electrobun のみの `package.json`）。
+`main.ts` は `OWL_DEV_URL` が設定されていればその URL を、未設定なら本番の `dist/index.html` を読む。
 
 ```bash
-# 初回（依存 install + web export まで一括で行う。Windows に bun が必須: winget install Oven-sh.Bun）
+# 初回（shim 生成 + Windows で bun install。Windows に bun が必須: winget install Oven-sh.Bun）
 # Windows パスは引用符で囲むか、スラッシュ区切り（D:/dev/...）で指定する（バックスラッシュは bash に解釈される）
-./scripts/desktop-win.sh "C:\dev\owl-of-athena-win" setup
+bun run desktop:wsl2win:setup "C:\dev\owl-of-athena-win"
 
-# 2 回目以降（同期 + 必要時のみ install/export + デバッグ起動）
-./scripts/desktop-win.sh "C:\dev\owl-of-athena-win" dev
+# 2 回目以降（shim 同期 + 必要時 install + WSL expo 起動 + Windows electrobun dev）
+bun run desktop:wsl2win
 
-# 同期だけ / ドライラン
-./scripts/desktop-win.sh "C:\dev\owl-of-athena-win" sync
-./scripts/desktop-win.sh "C:\dev\owl-of-athena-win" sync --dry-run
+# shim 同期だけ / ドライラン
+bun run desktop:wsl2win:sync
+bash scripts/wsl2win.sh sync --dry-run
 ```
 
-- ミラー先は `/mnt/c/dev/...` または `C:\dev\...` 形式で指定する。`.env` / `.env.local`（Supabase キー）も同期される。
-- 同期は `.git` / `node_modules` / `dist` / `build` / `android` / `ios` / `*.apk` を除外する（`--delete` のミラー整合あり。除外済みディレクトリは消さない）。
+- **shim パスは初回 `setup`（または明示指定した任意のコマンド）で `.wsl2win.json` に保存**され、以後はパスを省略できる（マシン固有のため gitignore 済み）。保存済みパスは正規化後の WSL 形式（`/mnt/c/...`）。
+- 直接実行も可能: `scripts/wsl2win.sh [shim先] [sync|install|setup|dev] [--dry-run]`。パス省略時は保存済みを参照し、未保存ならエラーで案内する。
+
+- `dev` は WSL で `expo start --web --port 8081` を起動し（既に同ポートで応答があれば再利用）、Windows で `OWL_DEV_URL=http://localhost:8081 bunx electrobun dev` を起動する。終了時は WSL の expo も停止する。
+- ポートは `OWL_DEV_PORT` で変更できる（既定 8081）。
+- shim 先は `/mnt/c/dev/...` または `C:\dev\...` 形式で指定する。アプリ本体のソースや `.env` は Windows へ同期しない（Supabase キーは WSL 側の expo が読む）。
+- Windows 側の `bun install` は electrobun のみ。CLI / コアバイナリは electrobun が GitHub Releases からプラットフォーム別に自動取得する。
+- React 側の変更は WSL の HMR で即反映。`src-electrobun/main.ts` の変更は `dev` を再実行（shim 再同期 + electrobun 再起動）で反映。
 - ウィンドウは Windows デスクトップに表示される（WSL 内では出ない）。
-- `desktop:dev` は `concurrently "expo start --web" "bunx electrobun dev"`。React 側の変更は HMR で即反映、`src-electrobun/main.ts` の変更は `electrobun dev` の再起動で反映。
+- Windows 版の**配布ビルド**はこのスクリプトでは作らない。CI（`release-desktop.yml` / `canary-desktop.yml`）の Windows アーティファクトを使う。
 
 ## Aurora メニュー（デスクトップ版のデバイス保守）
 
