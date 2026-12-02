@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
+import { View } from "react-native";
 import { Provider, RadioButton } from "react-native-paper";
 import { expect } from "storybook/test";
 import { LabeledRadioButton } from "../../components/molecules/LabeledRadioButton";
-import { Theme } from "../../constants";
+import { Colors, Theme } from "../../constants";
 
 const meta = {
     title: "Molecules/LabeledRadioButton",
@@ -12,9 +13,12 @@ const meta = {
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
-                <RadioButton.Group value="option1" onValueChange={() => {}}>
-                    <Story />
-                </RadioButton.Group>
+                {/* 実アプリは暗色背景（navy）で使用するため story も合わせる */}
+                <View style={{ backgroundColor: Colors.navy, padding: 16 }}>
+                    <RadioButton.Group value="option1" onValueChange={() => {}}>
+                        <Story />
+                    </RadioButton.Group>
+                </View>
             </Provider>
         ),
     ],

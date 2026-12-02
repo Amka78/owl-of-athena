@@ -67,7 +67,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG"
             labelPlace="right"
@@ -81,7 +81,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -102,7 +102,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -133,7 +133,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -181,7 +181,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Signal On/Off"
             labelPlace="right"
@@ -195,7 +195,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -216,7 +216,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -247,7 +247,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -295,7 +295,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Sleep Stages"
             labelPlace="right"
@@ -309,7 +309,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -330,7 +330,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -361,7 +361,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -409,7 +409,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Sleep Tracker"
             labelPlace="right"
@@ -423,7 +423,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -444,7 +444,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -475,7 +475,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -523,7 +523,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG Delta"
             labelPlace="right"
@@ -537,7 +537,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -558,7 +558,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -589,7 +589,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -637,7 +637,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG Theta"
             labelPlace="right"
@@ -651,7 +651,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -672,7 +672,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -703,7 +703,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -751,7 +751,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG Alpha"
             labelPlace="right"
@@ -765,7 +765,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -786,7 +786,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -817,7 +817,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -865,7 +865,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG Beta"
             labelPlace="right"
@@ -879,7 +879,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -900,7 +900,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -931,7 +931,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -979,7 +979,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG Gamma"
             labelPlace="right"
@@ -993,7 +993,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1014,7 +1014,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1045,7 +1045,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1093,7 +1093,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="EEG Power Sum"
             labelPlace="right"
@@ -1107,7 +1107,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1128,7 +1128,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1159,7 +1159,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1207,7 +1207,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Accelerometer X-axis"
             labelPlace="right"
@@ -1221,7 +1221,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1242,7 +1242,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1273,7 +1273,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1321,7 +1321,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Accelerometer Y-axis"
             labelPlace="right"
@@ -1335,7 +1335,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1356,7 +1356,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1387,7 +1387,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1435,7 +1435,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Accelerometer Z-axis"
             labelPlace="right"
@@ -1449,7 +1449,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1470,7 +1470,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1501,7 +1501,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1549,7 +1549,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Accelerometer Magnitude"
             labelPlace="right"
@@ -1563,7 +1563,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1584,7 +1584,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1615,7 +1615,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1663,7 +1663,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Gyroscope X-axis"
             labelPlace="right"
@@ -1677,7 +1677,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1698,7 +1698,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1729,7 +1729,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1777,7 +1777,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Gyroscope Y-axis"
             labelPlace="right"
@@ -1791,7 +1791,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1812,7 +1812,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1843,7 +1843,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -1891,7 +1891,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Gyroscope Z-axis"
             labelPlace="right"
@@ -1905,7 +1905,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -1926,7 +1926,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -1957,7 +1957,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2005,7 +2005,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Gyroscope Magnitude"
             labelPlace="right"
@@ -2019,7 +2019,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2040,7 +2040,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2071,7 +2071,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2119,7 +2119,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="3D-Rotation Roll"
             labelPlace="right"
@@ -2133,7 +2133,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2154,7 +2154,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2185,7 +2185,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2233,7 +2233,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="3D-Rotation Pitch"
             labelPlace="right"
@@ -2247,7 +2247,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2268,7 +2268,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2299,7 +2299,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2347,7 +2347,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Accelerometer Std. Dev."
             labelPlace="right"
@@ -2361,7 +2361,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2382,7 +2382,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2413,7 +2413,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2461,7 +2461,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Heart Rate"
             labelPlace="right"
@@ -2475,7 +2475,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2496,7 +2496,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2527,7 +2527,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2575,7 +2575,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Temperature"
             labelPlace="right"
@@ -2589,7 +2589,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2610,7 +2610,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2641,7 +2641,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",
@@ -2689,7 +2689,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
               }
             }
             accessible={true}
-            color="rgba(28, 27, 31, 1)"
+            color="#bcfeff"
             disabled={false}
             label="Battery"
             labelPlace="right"
@@ -2703,7 +2703,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
             onPressOut={[Function]}
             ref={null}
             style={[Function]}
-            uncheckedColor="rgba(28, 27, 31, 1)"
+            uncheckedColor="#ffffff"
           >
             <View
               style={
@@ -2724,7 +2724,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                       "backgroundColor": "transparent",
                     },
                     {
-                      "color": "rgba(28, 27, 31, 1)",
+                      "color": "#bcfeff",
                       "fontSize": 24,
                     },
                   ]
@@ -2755,7 +2755,7 @@ exports[`FieldStreamCheckBoxes UnitTest > renders correctly 1`] = `
                   "fontSize": 14,
                 },
                 {
-                  "color": "rgba(98, 91, 113, 1)",
+                  "color": "#ffffff",
                 },
                 {
                   "color": "#ffffff",

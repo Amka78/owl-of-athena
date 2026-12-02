@@ -1,9 +1,9 @@
 //#region Import Modules
 import React, { type FunctionComponent } from "react";
 import { StyleSheet, Text, type TextStyle, View, type ViewStyle } from "react-native";
-import { Checkbox, useTheme } from "react-native-paper";
+import { Checkbox } from "react-native-paper";
 
-import { Dimens, Fonts } from "../../constants";
+import { Colors, Dimens, Fonts } from "../../constants";
 import { useWindowDimensions } from "../../hooks/useWindowDimensions";
 //#endregion
 
@@ -32,7 +32,6 @@ export type LabeledCheckBoxProps = {
 export const LabeledCheckBox: FunctionComponent<LabeledCheckBoxProps> = (
     props: LabeledCheckBoxProps,
 ) => {
-    const theme = useTheme();
     const dimens = useWindowDimensions();
 
     let width = dimens.width;
@@ -43,14 +42,14 @@ export const LabeledCheckBox: FunctionComponent<LabeledCheckBoxProps> = (
     const labelComponent = (
         <Text
             onPress={props.onLabelPress}
-            style={[styles.text, { color: theme.colors?.secondary }, props.labelStyle]}
+            style={[styles.text, { color: Colors.white }, props.labelStyle]}
         >
             {props.label}
         </Text>
     );
 
     const descriptionComponent = props.description ? (
-        <Text style={[styles.text, { color: theme.colors?.secondary }, props.descriptionStyle]}>
+        <Text style={[styles.text, { color: Colors.gray }, props.descriptionStyle]}>
             {props.description}
         </Text>
     ) : undefined;
@@ -68,11 +67,9 @@ export const LabeledCheckBox: FunctionComponent<LabeledCheckBoxProps> = (
             <View style={[styles.checkBoxStyle, props.checkBoxStyle]}>
                 <Checkbox
                     {...props}
-                    color={props.checkBoxColor ? props.checkBoxColor : theme.colors?.onSurface}
+                    color={props.checkBoxColor ? props.checkBoxColor : Colors.cyan}
                     uncheckedColor={
-                        props.checkBoxUncheckedColor
-                            ? props.checkBoxUncheckedColor
-                            : theme.colors?.onSurface
+                        props.checkBoxUncheckedColor ? props.checkBoxUncheckedColor : Colors.white
                     }
                     onPress={props.onPress}
                 ></Checkbox>

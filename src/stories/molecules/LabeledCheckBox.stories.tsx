@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
+import { View } from "react-native";
 import { Provider } from "react-native-paper";
 import { expect, fn } from "storybook/test";
 import { LabeledCheckBox } from "../../components/molecules/LabeledCheckBox";
-import { Theme } from "../../constants";
+import { Colors, Theme } from "../../constants";
 
 const meta = {
     title: "Molecules/LabeledCheckBox",
@@ -12,7 +13,10 @@ const meta = {
     decorators: [
         (Story: any) => (
             <Provider theme={Theme}>
-                <Story />
+                {/* 実アプリは暗色背景（navy）で使用するため story も合わせる */}
+                <View style={{ backgroundColor: Colors.navy, padding: 16 }}>
+                    <Story />
+                </View>
             </Provider>
         ),
     ],
